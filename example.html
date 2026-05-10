@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina.js Dark Mode Demo</title>
+    <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="card">
+            <h1>Lumina.js Demo</h1>
+            <p>Ini adalah demo untuk library dark mode dengan fitur lengkap.</p>
+            <button id="theme-toggle-btn">Toggle Theme</button>
+        </div>
+        <div class="card">
+            <h2>Fitur</h2>
+            <ul>
+                <li>Manual Toggle</li>
+                <li>Penyimpanan dengan localStorage</li>
+                <li>Deteksi Preferensi Sistem</li>
+                <li>Mode Otomatis berdasarkan Lokasi & Matahari</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 1. Muat SunCalc (wajib untuk mode lokasi) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/suncalc/1.8.0/suncalc.min.js"></script>
+    
+    <!-- 2. Muat library Lumina.js kita -->
+    <script src="src/lumina.js"></script>
+
+    <!-- 3. Inisialisasi library -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Temukan tombol toggle
+            const toggleButton = document.getElementById('theme-toggle-btn');
+
+            // Buat instance Lumina dengan konfigurasi
+            const lumina = new Lumina({
+                toggleBtn: toggleButton,
+                autoSwitch: true // Aktifkan mode otomatis berbasis lokasi
+            });
+
+            // Jalankan library
+            lumina.init();
+        });
+    </script>
+
+</body>
+</html>
+

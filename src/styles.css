@@ -1,0 +1,60 @@
+/* style.css */
+
+/* 1. Definisikan variabel warna untuk mode terang (default) */
+:root {
+    --bg-color: #f4f4f9;
+    --text-color: #1a1a1a;
+    --card-bg: #ffffff;
+    --primary-color: #007bff;
+    --border-color: #ddd;
+    
+    /* Transisi agar pergantian tema mulus */
+    transition: color 300ms, background-color 300ms;
+}
+
+/* 2. Definisikan override variabel untuk mode gelap */
+/* JavaScript akan menambahkan class 'theme-dark' ini ke <html> */
+html.theme-dark {
+    --bg-color: #1a1a1a;
+    --text-color: #f4f4f9;
+    --card-bg: #2c2c2c;
+    --primary-color: #4dabf7;
+    --border-color: #444;
+}
+
+/* 3. Terapkan variabel ke elemen */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: sans-serif;
+    margin: 0;
+    padding: 2rem;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+h1 {
+    color: var(--primary-color);
+}
+
+button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
